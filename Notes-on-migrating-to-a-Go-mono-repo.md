@@ -1,3 +1,5 @@
+Ultimately this wiki will become a blog post, but maintaining here for now until things settle.
+
 ### Goals
 
 1. Ultimately to migrate all `myitcv.io/...` packages to a mono-repo, housed at https://github.com/myitcv/x
