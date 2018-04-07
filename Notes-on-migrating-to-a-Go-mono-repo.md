@@ -72,6 +72,15 @@ Redirecting to docs at <a href="https://godoc.org/myitcv.io/blah2">godoc.org/myi
 
 All issues listed above have been [raised in the Go repo](https://github.com/golang/go/issues?utf8=%E2%9C%93&q=is%3Aissue+author%3Amyitcv+x%2Fvgo+)
 
+In addition, I link here to a number of interesting issues/proposals:
+
+* Proposal: cmd/go: allow "go run" without arguments - https://github.com/golang/go/issues/22726
+  * Would work particularly well with `vgo`
+* x/vgo: integrate with guru, goimports, etc - https://github.com/golang/go/issues/24661
+  * Would allow vetters/linters/tools that require type information to access that from the build cache
+  * Therefore applies to `gocode` et al. Per @rsc, for Go 1.10 it suffices to use `vgo install` of the packages
+  * Per [this golang-dev thread](https://groups.google.com/d/msg/golang-dev/UUdtVkq0J_s/FdisiNluCwAJ), `vet` already has these powers. Other tools need these powers in a `vgo` world
+
 ### Open questions
 
 * Do we need to have a `go.mod` file at the repo root? i.e. https://github.com/myitcv/x/blob/master/go.mod
