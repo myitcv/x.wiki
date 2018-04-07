@@ -1,4 +1,4 @@
-Ultimately this wiki will become a blog post, but maintaining here for now until things settle.
+_Ultimately this wiki will become a blog post, but maintaining here for now until things settle._
 
 ### Goals
 
