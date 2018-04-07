@@ -2,7 +2,7 @@
 
 1. Ultimately to migrate all `myitcv.io/...` packages to a mono-repo, housed at https://github.com/myitcv/x
 2. This mono-repo should support `vgo` and, critically, be backwards compatible with "old" `go get`
-3. godoc.org should work as expected
+3. https://godoc.org/ should work as expected
 4. Have multiple modules within the mono-repo, `myitcv.io/react` being one of them. This will mean that we have submodules within the outer `myitcv.io` module
 5. Drop any existing `_vendor` directories that were previously used to "cache" (dev) dependencies, e.g. [`myitcv.io/react/_vendor`](https://github.com/myitcv/react/tree/7cf02ba84fd89b1a37f7cb92e52600de6dc62b0f/_vendor)
 6. categorise issues/PRs in much the same way as the [Go project does](https://github.com/golang/go/wiki/HandlingIssues), e.g. `myitcv.io/react` issues would be prefixed by `react`, `react/cmd/reactGen` etc
@@ -59,7 +59,7 @@ Redirecting to docs at <a href="https://godoc.org/myitcv.io/blah2">godoc.org/myi
 ```
 
 * It appears however that the old `go get` does not like there being two `go-import` meta tags which satisfy a `myitcv.io/...` package. **Issue:** https://github.com/golang/go/issues/24751
-* The issue with the dual-meta tags also affects godoc.org, because it (godoc.org) uses `go get` in order to access code. Otherwise, however, things appear to work well: https://godoc.org/myitcv.io/blah
+* The issue with the dual-meta tags also affects https://godoc.org/, because it (https://godoc.org/) uses `go get` in order to access code. Otherwise, however, things appear to work well: https://godoc.org/myitcv.io/blah
 
 ### CI
 
