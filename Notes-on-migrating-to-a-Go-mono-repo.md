@@ -1,13 +1,25 @@
 ### Goals
 
-* Ultimately to migrate all `myitcv.io/...` packages to a mono-repo, housed at https://github.com/myitcv/x
-* Have multiple modules within the mono-repo, `myitcv.io/react` being one of them
-* Drop any existing `_vendor` directories that were previously used to "cache" (dev) dependencies, e.g. [`myitcv.io/react/_vendor`](https://github.com/myitcv/react/tree/7cf02ba84fd89b1a37f7cb92e52600de6dc62b0f/_vendor)
-* categorise issues/PRs in much the same way as the [Go project does](https://github.com/golang/go/wiki/HandlingIssues), e.g. `myitcv.io/react` issues would be prefixed by `react`, `react/cmd/reactGen` etc
+1. Ultimately to migrate all `myitcv.io/...` packages to a mono-repo, housed at https://github.com/myitcv/x
+2. This mono-repo should support `vgo` and, critically, be backwards compatible with "old" `go get`
+3. godoc.org should work as expected
+4. Have multiple modules within the mono-repo, `myitcv.io/react` being one of them. This will mean that we have submodules within the outer `myitcv.io` module
+5. Drop any existing `_vendor` directories that were previously used to "cache" (dev) dependencies, e.g. [`myitcv.io/react/_vendor`](https://github.com/myitcv/react/tree/7cf02ba84fd89b1a37f7cb92e52600de6dc62b0f/_vendor)
+6. categorise issues/PRs in much the same way as the [Go project does](https://github.com/golang/go/wiki/HandlingIssues), e.g. `myitcv.io/react` issues would be prefixed by `react`, `react/cmd/reactGen` etc
+
+### Pros
+
+* Less overhead in terms of maintaining multiple repos, issue lists, CI setups etc
+* ...
+
+### Cons
+
+* It's a change from where we are today; loss of continuity, history etc (although the history of the old repos will remain intact in the original repo)
+* ...
 
 ### Notes
 
-* The `go-import` meta tag for all `myitcv.io/...` packages needs to be the root of all packages, `myitcv.io` in this case:
+* The `go-import` `git` meta tag for all `myitcv.io/...` packages needs to be the root of all packages, `myitcv.io` in this case:
 
 ```bash
 $ curl https://myitcv.io/gogenerate?go-get=1
@@ -25,3 +37,38 @@ Redirecting to docs at <a href="https://godoc.org/myitcv.io/gogenerate">godoc.or
 </body>
 </html>
 ```
+
+* `vgo` should work without needing to publish modules (see "Publishing" section https://research.swtch.com/vgo-module). However, per **Issue:** https://github.com/golang/go/issues/24687#issuecomment-379056477 there appear to be some issues within submodules when resolved from VCS. Hence in the meantime (and indeed for the longer term) I am publishing pre-release modules via https://github.com/myitcv/pubx. The `go-import` `mod` meta tag is then used to refer to these published packages:
+
+```bash
+$ curl https://myitcv.io/blah2?go-get=1
+
+<!DOCTYPE html>
+<html>
+<head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+        <meta name="go-import" content="myitcv.io git https://github.com/myitcv/x">
+        <meta name="go-import" content="myitcv.io/blah2 mod https://raw.githubusercontent.com/myitcv/pubx/master">
+        <meta name="go-source" content="myitcv.io https://github.com/myitcv/x/wiki https://github.com/myitcv/x/tree/master{/dir} https://github.com/myitcv/x/blob/master{/dir}/{file}#L{line}">
+        <meta http-equiv="refresh" content="0; url=https://godoc.org/myitcv.io/blah2">
+</head>
+<body>
+Redirecting to docs at <a href="https://godoc.org/myitcv.io/blah2">godoc.org/myitcv.io/blah2</a>...
+</body>
+</html>
+```
+
+* It appears however that the old `go get` does not like there being two `go-import` meta tags which satisfy a `myitcv.io/...` package. **Issue:** https://github.com/golang/go/issues/24751
+* The issue with the dual-meta tags also affects godoc.org, because it (godoc.org) uses `go get` in order to access code. Otherwise, however, things appear to work well: https://godoc.org/myitcv.io/blah
+
+### CI
+
+* Much like the original motivation for committing [`_vendor` to my repos](https://github.com/myitcv/react/tree/7cf02ba84fd89b1a37f7cb92e52600de6dc62b0f/_vendor), I want my CI to behave in a deterministic way. But I don't want to have to commit all those dependencies to my mono-repo (which would massively burden users of my code). Hence I am maintaining https://github.com/myitcv/cachex. The CI then uses https://github.com/myitcv/cachex augmented with https://github.com/myitcv/pubx for `myitcv.io/...` packages [as its `GOPROXY`](https://github.com/myitcv/x/blob/f591dcc2d6822ecafa384190ef45f5c333f4f82d/_scripts/run_tests.sh#L9-L39). This means if a dependency is missing from `cachex` or `pubx` then the CI build will fail. It is worth noting that that both https://github.com/myitcv/cachex and https://github.com/myitcv/pubx are in effect append-only repositories (although I don't currently have anything that enforces this - see TODO)
+
+### Questions
+
+* Do we need to have a `go.mod` file at the repo root? i.e. https://github.com/myitcv/x/blob/master/go.mod
+
+### TODO
+
+* Enforce https://github.com/myitcv/cachex and https://github.com/myitcv/pubx being append-only repositories
