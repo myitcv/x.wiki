@@ -40,7 +40,7 @@ Redirecting to docs at <a href="https://godoc.org/myitcv.io/gogenerate">godoc.or
 </html>
 ```
 
-* `vgo` should work without needing to publish modules (see "Publishing" section https://research.swtch.com/vgo-module). However, per **Issue:** https://github.com/golang/go/issues/24687#issuecomment-379056477 there appear to be some issues within submodules when resolved from VCS. Hence in the meantime (and indeed for the longer term) I am publishing pre-release modules via https://github.com/myitcv/pubx. The `go-import` `mod` meta tag is then used to refer to these published packages:
+* `vgo` should work without needing to publish modules (see "Publishing" section https://research.swtch.com/vgo-module). However, per https://github.com/golang/go/issues/24687#issuecomment-379056477 there appear to be some issues within submodules when resolved from VCS. Hence in the meantime (and indeed for the longer term) I am publishing pre-release modules via https://github.com/myitcv/pubx. The `go-import` `mod` meta tag is then used to refer to these published packages:
 
 ```bash
 $ curl https://myitcv.io/blah2?go-get=1
@@ -60,7 +60,7 @@ Redirecting to docs at <a href="https://godoc.org/myitcv.io/blah2">godoc.org/myi
 </html>
 ```
 
-* It appears however that the old `go get` does not like there being two `go-import` meta tags which satisfy a `myitcv.io/...` package. **Issue:** https://github.com/golang/go/issues/24751
+* It appears however that the old `go get` does not like there being two `go-import` meta tags which satisfy a `myitcv.io/...` package. Raised as https://github.com/golang/go/issues/24751
 * The issue with the dual-meta tags also affects https://godoc.org/, because it (https://godoc.org/) uses `go get` in order to access code. Otherwise, however, things appear to work well: https://godoc.org/myitcv.io/blah
 
 ### CI
