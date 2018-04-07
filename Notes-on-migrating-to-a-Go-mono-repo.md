@@ -68,7 +68,13 @@ Redirecting to docs at <a href="https://godoc.org/myitcv.io/blah2">godoc.org/myi
 * Much like the original motivation for committing [`_vendor` to my repos](https://github.com/myitcv/react/tree/7cf02ba84fd89b1a37f7cb92e52600de6dc62b0f/_vendor), I want my CI to behave in a deterministic way. But I don't want to have to commit all those dependencies to my mono-repo (which would massively burden users of my code). Hence I am maintaining https://github.com/myitcv/cachex. The CI then uses https://github.com/myitcv/cachex augmented with https://github.com/myitcv/pubx for `myitcv.io/...` packages [as its `GOPROXY`](https://github.com/myitcv/x/blob/f591dcc2d6822ecafa384190ef45f5c333f4f82d/_scripts/run_tests.sh#L9-L39). This means if a dependency is missing from `cachex` or `pubx` then the CI build will fail. It is worth noting that that both https://github.com/myitcv/cachex and https://github.com/myitcv/pubx are in effect append-only repositories (although I don't currently have anything that enforces this - see TODO)
 * To simplify the process of publishing modules I have developed [`myitcv.io/cmd/modpub`](https://godoc.org/myitcv.io/cmd/modpub). This takes a clone of a `git` repo and a target directory and "publishes" modules within the `git` repo into the target directory. This target directory is then pushed to Github as https://github.com/myitcv/pubx, per above
 
-### Questions
+### Issues/`vgo` enhancements/proposals
+
+All issues listed above have been raised in the Go repo:
+
+https://github.com/golang/go/issues?utf8=%E2%9C%93&q=is%3Aissue+author%3Amyitcv+x%2Fvgo+
+
+### Open questions
 
 * Do we need to have a `go.mod` file at the repo root? i.e. https://github.com/myitcv/x/blob/master/go.mod
 
