@@ -21,6 +21,7 @@ _Ultimately this wiki will become a blog post, but maintaining here for now unti
 
 ### Notes
 
+* The custom import paths for all `myitcv.io/...` packages will continue to be driven by https://myitcv.io, which is an extremely basic (and hacky) Google App Engine Go App (source code https://github.com/myitcv/myitcv.io). Once everything is migrated to the mono-repo we can remove the explicit package listing and tidy things up considerably
 * The `go-import` `git` meta tag for all `myitcv.io/...` packages needs to be the root of all packages, `myitcv.io` in this case:
 
 ```bash
