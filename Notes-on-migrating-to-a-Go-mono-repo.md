@@ -72,7 +72,7 @@ Redirecting to docs at <a href="https://godoc.org/myitcv.io/blah2">godoc.org/myi
 
 ### Issues/`vgo` enhancements/proposals
 
-All issues listed above have been [raised in the Go repo](https://github.com/golang/go/issues?utf8=%E2%9C%93&q=is%3Aissue+author%3Amyitcv+x%2Fvgo+)
+All issues listed above have been [raised in the Go repo](https://github.com/golang/go/issues?utf8=%E2%9C%93&q=is%3Aissue+author%3Amyitcv+milestone%3Avgo+)
 
 In addition, I link here to a number of interesting issues/proposals:
 
