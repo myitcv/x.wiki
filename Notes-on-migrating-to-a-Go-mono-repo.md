@@ -82,6 +82,7 @@ In addition, I link here to a number of interesting issues/proposals:
   * Would allow vetters/linters/tools that require type information to access that from the build cache
   * Therefore applies to `gocode` et al. Per @rsc, for Go 1.10 it suffices to use `vgo install` of the packages
   * Per [this golang-dev thread](https://groups.google.com/d/msg/golang-dev/UUdtVkq0J_s/FdisiNluCwAJ), `vet` already has these powers. Other tools need these powers in a `vgo` world
+  * An initial cut of this a solution is being worked on in https://github.com/myitcv/x/pull/10
 
 ### Open questions
 
