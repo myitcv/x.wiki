@@ -63,6 +63,7 @@ Redirecting to docs at <a href="https://godoc.org/myitcv.io/blah2">godoc.org/myi
 
 * It appears however that the old `go get` does not like there being two `go-import` meta tags which satisfy a `myitcv.io/...` package. Raised as https://github.com/golang/go/issues/24751
 * The issue with the dual-meta tags also affects https://godoc.org/, because it (https://godoc.org/) uses `go get` in order to access code. Otherwise, however, things appear to work well: https://godoc.org/myitcv.io/blah
+* It seems my approach to migrating package-by-package is [somewhat flawed](https://github.com/golang/go/issues/24788). The "issue" is me creating a mono-repo that has as its effective import path `myitcv.io`. Because unless I move everything over in one go, then `vgo` or `go` both have to handle a situation where there is one repo that is rooted at `myitcv.io` and others that are rooted one level deeper. And `vgo|go` understandably can't handle that
 
 ### CI
 
