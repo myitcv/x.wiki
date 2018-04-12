@@ -85,7 +85,8 @@ In addition, I link here to a number of interesting issues/proposals:
   * Would allow vetters/linters/tools that require type information to access that from the build cache
   * Therefore applies to `gocode` et al. Per @rsc, for Go 1.10 it suffices to use `vgo install` of the packages
   * Per [this golang-dev thread](https://groups.google.com/d/msg/golang-dev/UUdtVkq0J_s/FdisiNluCwAJ), `vet` already has these powers. Other tools need these powers in a `vgo` world
-  * An initial cut of this a solution is being worked on in https://github.com/myitcv/x/pull/10
+  * An initial cut of this a solution has been merged in the mono-repo (via https://github.com/myitcv/x/pull/10)
+  * Until a `go/types`-dependent tool is converted to be `vgo`-aware however it will fail. e.g. `stringer`. More specifically, `go/importer` (which is typically used by `go/types`-dependent tools) is not `vgo`-aware, and hence when it tries to resolve an import via the old `$GOPATH/pkg` route it will fail because `vgo` uses the build cache. And this is what [`myitcv.io/vgo.Loader`](https://godoc.org/myitcv.io/vgo#Loader) does; uses the relevant build files for import-resolution.
 * Getting module import information from `vgo list -json` - https://github.com/golang/go/issues/24042
   * Just generally useful
 
