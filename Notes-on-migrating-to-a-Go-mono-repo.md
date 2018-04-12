@@ -81,6 +81,7 @@ In addition, I link here to a number of interesting issues/proposals:
 
 * Proposal: cmd/go: allow "go run" without arguments - https://github.com/golang/go/issues/22726
   * Would work particularly well with `vgo`
+  * And would be particularly useful in `go:generate` directives
 * x/vgo: integrate with guru, goimports, etc - https://github.com/golang/go/issues/24661
   * Would allow vetters/linters/tools that require type information to access that from the build cache
   * Therefore applies to `gocode` et al. Per @rsc, for Go 1.10 it suffices to use `vgo install` of the packages
