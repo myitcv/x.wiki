@@ -91,6 +91,7 @@ In addition, I link here to a number of interesting issues/proposals:
   * The ultimate solution here from an importer perspective is being discussed here https://github.com/golang/go/issues/14120#issuecomment-383994980
 * Getting module import information from `vgo list -json` - https://github.com/golang/go/issues/24042
   * Just generally useful
+* Use of `internal` packages/modules: https://github.com/golang/go/issues/25164
 
 ### Open questions
 
