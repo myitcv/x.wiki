@@ -41,7 +41,7 @@ Redirecting to docs at <a href="https://godoc.org/myitcv.io/gogenerate">godoc.or
 </html>
 ```
 
-* `vgo` works without needing to publish modules (see "Publishing" section https://research.swtch.com/vgo-module). ~However, per https://github.com/golang/go/issues/24687#issuecomment-379056477 there appear to be some issues within submodules when resolved from VCS for custom import paths.~ I am publishing pre-release modules using https://github.com/myitcv/pubx. The `go-import` `mod` meta tag is then used to refer to these published packages:
+* `vgo` works without needing to publish modules (see "Publishing" section https://research.swtch.com/vgo-module). ~However, per https://github.com/golang/go/issues/24687#issuecomment-379056477 there appear to be some issues within submodules when resolved from VCS for custom import paths.~ I am also publishing pre-release modules using https://github.com/myitcv/pubx. The `go-import` `mod` meta tag is then used to refer to these published packages:
 
 ```bash
 $ curl https://myitcv.io/blah2?go-get=1
