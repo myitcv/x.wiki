@@ -41,7 +41,7 @@ Redirecting to docs at <a href="https://godoc.org/myitcv.io/gogenerate">godoc.or
 </html>
 ```
 
-* `vgo` should work without needing to publish modules (see "Publishing" section https://research.swtch.com/vgo-module). However, per https://github.com/golang/go/issues/24687#issuecomment-379056477 there appear to be some issues within submodules when resolved from VCS for custom import paths. Hence in the meantime (and indeed for the longer term) I am publishing pre-release modules via https://github.com/myitcv/pubx. The `go-import` `mod` meta tag is then used to refer to these published packages:
+* `vgo` works without needing to publish modules (see "Publishing" section https://research.swtch.com/vgo-module). ~However, per https://github.com/golang/go/issues/24687#issuecomment-379056477 there appear to be some issues within submodules when resolved from VCS for custom import paths.~ I am publishing pre-release modules using https://github.com/myitcv/pubx. The `go-import` `mod` meta tag is then used to refer to these published packages:
 
 ```bash
 $ curl https://myitcv.io/blah2?go-get=1
@@ -62,7 +62,7 @@ Redirecting to docs at <a href="https://godoc.org/myitcv.io/blah2">godoc.org/myi
 ```
 
 * ~It appears however that the old `go get` does not like there being two `go-import` meta tags which satisfy a `myitcv.io/...` package. Raised as https://github.com/golang/go/issues/24751~
-* The issue with the dual-meta tags also affects https://godoc.org/, because it (https://godoc.org/) uses `go get` in order to access code. Otherwise, however, things appear to work well: https://godoc.org/myitcv.io/blah. This has been raised as https://github.com/golang/gddo/issues/558
+* ~The issue with the dual-meta tags also affects https://godoc.org/, because it (https://godoc.org/) uses `go get` in order to access code. Otherwise, however, things appear to work well: https://godoc.org/myitcv.io/blah. This has been raised as https://github.com/golang/gddo/issues/558~
 * It seems my approach to migrating package-by-package is [somewhat flawed](https://github.com/golang/go/issues/24788). The "issue" is me creating a mono-repo that has as its effective import path `myitcv.io`. Because unless I move everything over in one go, then `vgo` or `go` both have to handle a situation where there is one repo that is rooted at `myitcv.io` and others that are rooted one level deeper. And `vgo|go` understandably can't handle that
   * This actually has the consequence that a package in the mono-repo that depends on another package in the mono-repo has to do so via a `replace` directive until the "flip" is complete. [e.g. `immutable`](https://github.com/myitcv/x/blob/96ff0d4330f2662fcdb17aa2f9318cbabf06b35e/immutable/go.mod#L10-L12)
   * Also, once the "flip" is complete I will need to drop the exceptions from [this `.gitignore`](https://github.com/myitcv/cachex/blob/master/.gitignore), thereby ignoring everything `myitcv.io/...` 
