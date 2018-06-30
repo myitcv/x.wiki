@@ -84,6 +84,7 @@ In addition, I link here to a number of interesting issues/proposals:
   * ~And would be particularly useful in `go:generate` directives~
   * Effectively parking because of https://github.com/golang/go/issues/25416 - i.e. `go run pkg` will never be as fast as running a `go install`-ed program. Hence we will write `gr` to wrap `go list -export` to determine whether we need to build a new program binary, then cache it and use the cache entry ID as effectively the cache key
   * Also raised https://github.com/golang/go/issues/25922 to discuss the question of tooling, which happens to be very related
+* Not required, but useful, the ability to list all available versions of a module https://github.com/golang/go/issues/25656
 * x/vgo: integrate with guru, goimports, etc - https://github.com/golang/go/issues/24661
   * Would allow vetters/linters/tools that require type information to access that from the build cache
   * Therefore applies to `gocode` et al. Per @rsc, for Go 1.10 it suffices to use `vgo install` of the packages
