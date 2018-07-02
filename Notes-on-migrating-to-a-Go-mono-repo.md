@@ -67,6 +67,7 @@ Redirecting to docs at <a href="https://godoc.org/myitcv.io/blah2">godoc.org/myi
   * This actually has the consequence that a package in the mono-repo that depends on another package in the mono-repo has to do so via a `replace` directive until the "flip" is complete. [e.g. `immutable`](https://github.com/myitcv/x/blob/96ff0d4330f2662fcdb17aa2f9318cbabf06b35e/immutable/go.mod#L10-L12)
   * Also, once the "flip" is complete I will need to drop the exceptions from [this `.gitignore`](https://github.com/myitcv/cachex/blob/master/.gitignore), thereby ignoring everything `myitcv.io/...` 
 * `vgo test ./...` at the root modifies the root `go.mod`; related to https://github.com/golang/go/issues/26048
+* `vgo install pkg` installs to `GOBIN` using the module version suffix; https://github.com/golang/go/issues/24667
 
 ### CI
 
