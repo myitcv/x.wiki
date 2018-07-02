@@ -66,6 +66,7 @@ Redirecting to docs at <a href="https://godoc.org/myitcv.io/blah2">godoc.org/myi
 * It seems my approach to migrating package-by-package is [somewhat flawed](https://github.com/golang/go/issues/24788). The "issue" is me creating a mono-repo that has as its effective import path `myitcv.io`. Because unless I move everything over in one go, then `vgo` or `go` both have to handle a situation where there is one repo that is rooted at `myitcv.io` and others that are rooted one level deeper. And `vgo|go` understandably can't handle that
   * This actually has the consequence that a package in the mono-repo that depends on another package in the mono-repo has to do so via a `replace` directive until the "flip" is complete. [e.g. `immutable`](https://github.com/myitcv/x/blob/96ff0d4330f2662fcdb17aa2f9318cbabf06b35e/immutable/go.mod#L10-L12)
   * Also, once the "flip" is complete I will need to drop the exceptions from [this `.gitignore`](https://github.com/myitcv/cachex/blob/master/.gitignore), thereby ignoring everything `myitcv.io/...` 
+* `vgo test ./...` at the root modifies the root `go.mod`; related to https://github.com/golang/go/issues/26048
 
 ### CI
 
